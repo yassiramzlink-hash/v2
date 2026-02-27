@@ -1,0 +1,55 @@
+/*
+ * theme.css
+ *
+ * Responsibility:
+ *   Map Telegram ThemeParams onto CSS custom properties so every other
+ *   stylesheet uses only var(--tg-*) tokens. Never hardcode colours here.
+ *
+ * How it works:
+ *   Telegram injects its own `--tg-theme-*` variables onto :root at runtime
+ *   via the SDK. We alias them to shorter internal tokens for convenience.
+ *   Dark / light switching is automatic — Telegram re-injects variables when
+ *   the user changes system theme while the Mini App is open.
+ *
+ * DO NOT add any colour literals here. All colours must come from Telegram.
+ */
+
+:root {
+  /* Background */
+  --color-bg:            var(--tg-theme-bg-color, #ffffff);
+  --color-secondary-bg:  var(--tg-theme-secondary-bg-color, #f1f1f1);
+
+  /* Text */
+  --color-text:          var(--tg-theme-text-color, #000000);
+  --color-hint:          var(--tg-theme-hint-color, #999999);
+
+  /* Interactive */
+  --color-link:          var(--tg-theme-link-color, #2481cc);
+  --color-button:        var(--tg-theme-button-color, #2481cc);
+  --color-button-text:   var(--tg-theme-button-text-color, #ffffff);
+
+  /* Surfaces */
+  --color-header-bg:     var(--tg-theme-header-bg-color, #ffffff);
+  --color-section-bg:    var(--tg-theme-section-bg-color, #ffffff);
+  --color-section-sep:   var(--tg-theme-section-separator-color, #e0e0e0);
+
+  /* Radius & spacing scale */
+  --radius-card:   14px;
+  --radius-pill:    8px;
+  --space-xs:       4px;
+  --space-sm:       8px;
+  --space-md:      16px;
+  --space-lg:      24px;
+  --space-xl:      32px;
+
+  /* Typography scale */
+  --font-base:  -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --text-title:   20px;
+  --text-body:    15px;
+  --text-caption: 13px;
+
+  /* Motion */
+  --duration-fast:   120ms;
+  --duration-normal: 220ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}

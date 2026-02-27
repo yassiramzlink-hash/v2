@@ -1,0 +1,85 @@
+/*
+ * categories.css
+ *
+ * Responsibility:
+ *   Visual styles for the category grid and individual category cards.
+ *   Cards are rendered by js/ui/renderCategories.js — class names must
+ *   stay in sync with that module.
+ *
+ * States:
+ *   .category-card                — default resting state
+ *   .category-card:hover          — pointer hover (desktop / large screen)
+ *   .category-card:active         — tap / press feedback
+ *   .category-card--loading       — skeleton state before data is ready
+ */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+/* ── Card ── */
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--color-secondary-bg);
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform    var(--duration-fast)   var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast)   var(--easing-standard);
+}
+
+.category-card:hover {
+  border-color: var(--color-section-sep);
+}
+
+.category-card:active {
+  transform: scale(0.97);
+  background-color: var(--color-section-sep);
+}
+
+/* ── Card internals ── */
+
+.category-card__icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.category-card__label {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.category-card__count {
+  font-size: var(--text-caption);
+  color: var(--color-hint);
+}
+
+/* ── Skeleton / loading state ── */
+
+.category-card--loading .category-card__icon,
+.category-card--loading .category-card__label,
+.category-card--loading .category-card__count {
+  background-color: var(--color-section-sep);
+  border-radius: var(--radius-pill);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
